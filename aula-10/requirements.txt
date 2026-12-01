@@ -1,0 +1,9 @@
+python-dotenv
+azure-identity
+azure-ai-projects==2.3.0
+# openai 3.x replaced httpx with httpx2, which breaks azure-ai-projects'
+# `import httpx`. Pinned until azure-ai-projects supports openai 3.
+openai<3
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.0.0

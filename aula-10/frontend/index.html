@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curador Musical • DJ Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Painel do Curador">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="vinyl-badge" aria-hidden="true">
+            <span class="vinyl-disc"></span>
+          </div>
+          <div>
+            <h1 class="brand-title">Curador Musical</h1>
+            <p class="brand-subtitle">DJ Virtual • Microsoft Foundry</p>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Fechar menu">
+          ✕
+        </button>
+      </div>
+
+      <button id="new-chat-btn" class="primary-action-btn" type="button">
+        <span aria-hidden="true">＋</span>
+        <span>Nova Sessão</span>
+      </button>
+
+      <section class="status-card" aria-label="Status da conexão">
+        <div class="status-row">
+          <span class="status-label">Foundry Agent</span>
+          <span id="status-pill" class="status-pill status-loading">Verificando...</span>
+        </div>
+        <p id="status-agent-name" class="status-agent-name">—</p>
+        <p id="status-message" class="status-message">Conectando ao projeto no Microsoft Foundry.</p>
+      </section>
+
+      <section class="presets-section" aria-label="Sugestões rápidas">
+        <h2 class="section-heading">Começar com uma vibe</h2>
+        <div class="preset-list">
+          <button
+            class="preset-btn"
+            type="button"
+            data-prompt="Me recomenda algo bom para ouvir agora."
+          >
+            <span class="preset-emoji" aria-hidden="true">🎧</span>
+            <span>Modo Descoberta (deixe o DJ perguntar)</span>
+          </button>
+          <button
+            class="preset-btn"
+            type="button"
+            data-prompt="Cria uma playlist de rock nacional anos 90 para um churrasco com amigos."
+          >
+            <span class="preset-emoji" aria-hidden="true">🎸</span>
+            <span>Rock Nacional 90s para Churrasco</span>
+          </button>
+          <button
+            class="preset-btn"
+            type="button"
+            data-prompt="Quero uma playlist focada em lo-fi, ambient e jazz instrumental para estudar à noite."
+          >
+            <span class="preset-emoji" aria-hidden="true">🌙</span>
+            <span>Estudo Noturno (Lo-fi &amp; Jazz)</span>
+          </button>
+          <button
+            class="preset-btn"
+            type="button"
+            data-prompt="Monte uma seleção energética com BPM alto para corrida de 45 minutos."
+          >
+            <span class="preset-emoji" aria-hidden="true">⚡</span>
+            <span>Corrida 45 min • Alto BPM</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <button id="open-instructions-btn" class="secondary-btn" type="button">
+          Ver Instruções do Agente
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div>
+            <h2 class="header-title">Sessão de Curadoria</h2>
+            <p id="conversation-label" class="header-subtitle">Nova conversa pronta</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="header-new-chat-btn" class="ghost-btn" type="button" title="Reiniciar conversa">
+            Limpar Chat
+          </button>
+        </div>
+      </header>
+
+      <div id="error-banner" class="error-banner hidden" role="alert">
+        <span id="error-banner-text"></span>
+        <button id="dismiss-error-btn" class="icon-btn" type="button" aria-label="Fechar aviso">✕</button>
+      </div>
+
+      <section id="messages-container" class="messages-container" aria-live="polite">
+        <!-- Welcome State -->
+        <div id="welcome-state" class="welcome-state">
+          <div class="welcome-hero">
+            <div class="equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h2>O que vamos ouvir hoje?</h2>
+            <p>
+              Conte seu contexto, humor ou um artista âncora. Eu monto playlists com
+              arco narrativo, equilíbrio entre clássicos e joias escondidas, e justificativa faixa a faixa.
+            </p>
+          </div>
+
+          <div class="welcome-cards">
+            <button
+              class="welcome-card"
+              type="button"
+              data-prompt="Estou dirigindo à noite na estrada e quero algo atmosférico com synthwave e indie rock."
+            >
+              <strong>Direção Noturna</strong>
+              <span>Synthwave &amp; indie rock atmosférico</span>
+            </button>
+            <button
+              class="welcome-card"
+              type="button"
+              data-prompt="Quero descobrir artistas parecidos com Clube da Esquina e Tame Impala."
+            >
+              <strong>Fusão de Referências</strong>
+              <span>Clube da Esquina encontra Tame Impala</span>
+            </button>
+            <button
+              class="welcome-card"
+              type="button"
+              data-prompt="Build an energetic 12-track funk and soul playlist for cooking dinner."
+            >
+              <strong>Playlist em Inglês</strong>
+              <span>12 faixas de funk &amp; soul para cozinhar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-wrapper">
+        <form id="chat-form" class="composer-form">
+          <label for="message-input" class="sr-only">Mensagem para o Curador Musical</label>
+          <textarea
+            id="message-input"
+            class="composer-input"
+            rows="1"
+            placeholder="Peça uma playlist, descreva sua vibe ou cite um artista..."
+            maxlength="4000"
+            required
+          ></textarea>
+          <button id="send-btn" class="send-btn" type="submit" aria-label="Enviar mensagem">
+            <span>Enviar</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+        <p class="composer-hint">
+          Pressione <kbd>Enter</kbd> para enviar • <kbd>Shift + Enter</kbd> para nova linha
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Agent Instructions Modal -->
+  <div id="instructions-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Instruções do Agente (agentInstructions.md)</h2>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Fechar modal">✕</button>
+      </div>
+      <div id="instructions-content" class="modal-body markdown-body">
+        Carregando instruções...
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
+
