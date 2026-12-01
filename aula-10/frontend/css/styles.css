@@ -1,3 +1,7 @@
+/* ==========================================================================
+   Variáveis de tema (Design Tokens)
+   Centralizar cores, raios de borda e fontes facilita ajustes visuais globais.
+   ========================================================================== */
 :root {
   --bg-base: #0b0d12;
   --bg-surface: #121620;
@@ -28,6 +32,7 @@
   --font-display: "Space Grotesk", "Inter", sans-serif;
 }
 
+/* Garante que padding e borda sejam incluídos no cálculo de largura/altura */
 *,
 *::before,
 *::after {
@@ -45,6 +50,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Classe de acessibilidade: oculta visualmente, mas mantém visível para leitores de tela */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -60,7 +66,9 @@ body {
   display: none !important;
 }
 
-/* App Shell */
+/* ==========================================================================
+   Estrutura principal (Sidebar + Área de Chat)
+   ========================================================================== */
 .app-shell {
   display: flex;
   height: 100vh;
@@ -71,7 +79,9 @@ body {
     var(--bg-base);
 }
 
-/* Sidebar */
+/* ==========================================================================
+   Barra lateral (Sidebar)
+   ========================================================================== */
 .sidebar {
   width: 310px;
   flex-shrink: 0;
@@ -152,6 +162,7 @@ body {
   transform: translateY(-1px);
 }
 
+/* Cartão de status da conexão com o Microsoft Foundry */
 .status-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
@@ -216,6 +227,7 @@ body {
   color: var(--text-secondary);
 }
 
+/* Lista de prompts sugeridos com rolagem independente */
 .presets-section {
   flex: 1;
   overflow-y: auto;
@@ -285,7 +297,9 @@ body {
   color: var(--text-primary);
 }
 
-/* Main Chat Workspace */
+/* ==========================================================================
+   Área Principal do Chat
+   ========================================================================== */
 .chat-main {
   flex: 1;
   display: flex;
@@ -352,7 +366,7 @@ body {
   color: var(--text-primary);
 }
 
-/* Error Banner */
+/* Banner de alerta para erros de API ou rede */
 .error-banner {
   margin: 0.75rem 1.5rem 0;
   padding: 0.75rem 1rem;
@@ -367,7 +381,9 @@ body {
   font-size: 0.86rem;
 }
 
-/* Messages */
+/* ==========================================================================
+   Histórico de Mensagens e Tela de Boas-vindas
+   ========================================================================== */
 .messages-container {
   flex: 1;
   overflow-y: auto;
@@ -399,6 +415,7 @@ body {
   font-size: 0.96rem;
 }
 
+/* Equalizador animado na tela inicial */
 .equalizer {
   display: inline-flex;
   align-items: flex-end;
@@ -413,15 +430,43 @@ body {
   animation: eqPulse 1.1s ease-in-out infinite;
 }
 
-.equalizer span:nth-child(1) { height: 12px; animation-delay: 0s; }
-.equalizer span:nth-child(2) { height: 24px; animation-delay: 0.15s; }
-.equalizer span:nth-child(3) { height: 18px; animation-delay: 0.3s; }
-.equalizer span:nth-child(4) { height: 28px; animation-delay: 0.45s; }
-.equalizer span:nth-child(5) { height: 14px; animation-delay: 0.6s; }
+.equalizer span:nth-child(1) {
+  height: 12px;
+  animation-delay: 0s;
+}
+
+.equalizer span:nth-child(2) {
+  height: 24px;
+  animation-delay: 0.15s;
+}
+
+.equalizer span:nth-child(3) {
+  height: 18px;
+  animation-delay: 0.3s;
+}
+
+.equalizer span:nth-child(4) {
+  height: 28px;
+  animation-delay: 0.45s;
+}
+
+.equalizer span:nth-child(5) {
+  height: 14px;
+  animation-delay: 0.6s;
+}
 
 @keyframes eqPulse {
-  0%, 100% { transform: scaleY(0.55); opacity: 0.75; }
-  50% { transform: scaleY(1); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
 }
 
 .welcome-cards {
@@ -460,7 +505,7 @@ body {
   color: var(--text-secondary);
 }
 
-/* Message Bubbles */
+/* Bolhas de mensagem (usuário à direita, assistente à esquerda) */
 .message-row {
   display: flex;
   flex-direction: column;
@@ -520,12 +565,14 @@ body {
   border-color: var(--border-strong);
 }
 
-/* Markdown & Playlist Formatting */
-.markdown-body > *:first-child {
+/* ==========================================================================
+   Estilos de Markdown e Playlists Numeradas
+   ========================================================================== */
+.markdown-body>*:first-child {
   margin-top: 0;
 }
 
-.markdown-body > *:last-child {
+.markdown-body>*:last-child {
   margin-bottom: 0;
 }
 
@@ -538,9 +585,17 @@ body {
   color: #fde68a;
 }
 
-.markdown-body h1 { font-size: 1.25rem; }
-.markdown-body h2 { font-size: 1.1rem; }
-.markdown-body h3 { font-size: 1rem; }
+.markdown-body h1 {
+  font-size: 1.25rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.1rem;
+}
+
+.markdown-body h3 {
+  font-size: 1rem;
+}
 
 .markdown-body p {
   margin: 0.55rem 0;
@@ -556,7 +611,8 @@ body {
   margin: 0.45rem 0;
 }
 
-.markdown-body ol > li {
+/* Destaque sutil para cada faixa em listas ordenadas de playlists */
+.markdown-body ol>li {
   padding: 0.35rem 0.5rem;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.025);
@@ -578,7 +634,7 @@ body {
   color: var(--text-secondary);
 }
 
-/* Typing indicator */
+/* Indicador animado de carregamento enquanto o agente responde */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
@@ -600,15 +656,32 @@ body {
   animation: dotBounce 1s infinite ease-in-out;
 }
 
-.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
-.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
-
-@keyframes dotBounce {
-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-  40% { transform: scale(1); opacity: 1; }
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
 }
 
-/* Composer */
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dotBounce {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Campo de Digitação (Composer)
+   ========================================================================== */
 .composer-wrapper {
   padding: 0.9rem 1.5rem 1.1rem;
   border-top: 1px solid var(--border-subtle);
@@ -687,7 +760,9 @@ body {
   font-family: inherit;
 }
 
-/* Modal */
+/* ==========================================================================
+   Modal de Instruções
+   ========================================================================== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -739,6 +814,9 @@ body {
   display: none;
 }
 
+/* ==========================================================================
+   Responsividade (telas menores que 860px viram layout mobile com gaveta)
+   ========================================================================== */
 @media (max-width: 860px) {
   .mobile-only {
     display: inline-grid;
@@ -776,4 +854,3 @@ body {
     padding-right: 1rem;
   }
 }
-

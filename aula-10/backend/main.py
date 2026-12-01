@@ -1,4 +1,11 @@
-"""FastAPI application serving the API and static frontend."""
+"""
+Ponto de entrada da API web com FastAPI.
+
+Este arquivo faz duas funções principais:
+1. Expõe rotas JSON (`/api/...`) que o JavaScript do navegador chama para conversar com o agente.
+2. Entrega os arquivos estáticos do frontend (`index.html`, CSS e JS) no mesmo endereço,
+   evitando problemas de CORS durante o desenvolvimento local.
+"""
 
 import asyncio
 from contextlib import asynccontextmanager
@@ -16,13 +23,17 @@ from backend.agent_service import (
 )
 from backend.config import get_settings
 
+# Carrega as configurações do `.env` e instancia o serviço do agente uma única vez.
 settings = get_settings()
 agent_service = FoundryAgentService(settings)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Ensure Foundry SDK resources are cleaned up on shutdown."""
+    """
+    Gerencia o ciclo de vida do servidor FastAPI.
+    Tudo antes do `yield` roda ao iniciar; tudo depois do `yield` roda ao desligar.
+    """
     yield
     agent_service.close()
 
@@ -34,15 +45,16 @@ app = FastAPI(
 )
 
 
+# Modelos Pydantic validam automaticamente o JSON recebido e retornado pela API.
 class ChatRequest(BaseModel):
-    """Incoming chat message payload."""
+    """Corpo esperado no POST `/api/chat`."""
 
     message: str = Field(..., min_length=1, max_length=4000)
     conversation_id: str | None = None
 
 
 class ChatResponse(BaseModel):
-    """Agent reply payload."""
+    """Corpo retornado pelo POST `/api/chat`."""
 
     conversation_id: str
     reply: str
@@ -50,20 +62,23 @@ class ChatResponse(BaseModel):
 
 
 class ConversationResponse(BaseModel):
-    """Newly created conversation identifier."""
+    """Corpo retornado ao criar uma conversa vazia no POST `/api/conversations`."""
 
     conversation_id: str
 
 
 @app.get("/api/health")
 async def health() -> dict:
-    """Return agent connectivity and configuration status."""
+    """
+    Verifica se o `.env` está configurado e se o agente no Foundry responde.
+    Usamos `asyncio.to_thread` porque o SDK da Azure é síncrono e não deve travar o event loop.
+    """
     return await asyncio.to_thread(agent_service.health_check)
 
 
 @app.get("/api/agent")
 async def agent_metadata() -> dict:
-    """Return agent profile and instructions from agentInstructions.md."""
+    """Retorna informações básicas do agente e o conteúdo de `agentInstructions.md`."""
     return {
         "title": "Curador Musical & DJ Virtual",
         "subtitle": "Playlists com arco narrativo, descobertas e teoria musical",
@@ -75,21 +90,24 @@ async def agent_metadata() -> dict:
 
 @app.post("/api/conversations", response_model=ConversationResponse)
 async def create_conversation() -> ConversationResponse:
-    """Start a fresh conversation thread on Microsoft Foundry."""
+    """Cria uma nova sessão de conversa no Microsoft Foundry e devolve seu ID."""
     try:
         conversation_id = await asyncio.to_thread(agent_service.create_conversation)
         return ConversationResponse(conversation_id=conversation_id)
     except AgentConfigurationError as exc:
+        # 503 (Service Unavailable): servidor funcionando, mas falta configurar o `.env`.
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except AgentInvocationError as exc:
+        # 502 (Bad Gateway): erro na comunicação com o serviço externo (Microsoft Foundry).
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat(payload: ChatRequest) -> ChatResponse:
-    """Forward a user prompt to the Microsoft Foundry agent and return its reply."""
+    """Recebe a mensagem do usuário, envia ao agente no Foundry e retorna a resposta."""
     cleaned_message = payload.message.strip()
     if not cleaned_message:
+        # 422 (Unprocessable Entity): mensagem contendo apenas espaços em branco.
         raise HTTPException(status_code=422, detail="Message cannot be empty.")
 
     try:
@@ -109,6 +127,7 @@ async def chat(payload: ChatRequest) -> ChatResponse:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
+# Publica as pastas `/css` e `/js` como arquivos estáticos acessíveis pelo navegador.
 if settings.frontend_dir.exists():
     app.mount("/css", StaticFiles(directory=settings.frontend_dir / "css"), name="css")
     app.mount("/js", StaticFiles(directory=settings.frontend_dir / "js"), name="js")
@@ -116,7 +135,7 @@ if settings.frontend_dir.exists():
 
 @app.get("/", include_in_schema=False)
 async def serve_index() -> FileResponse:
-    """Serve the main single-page web interface."""
+    """Entrega a página principal (`frontend/index.html`) quando o usuário acessa `/`."""
     index_path = settings.frontend_dir / "index.html"
     if not index_path.exists():
         raise HTTPException(status_code=404, detail="Frontend index.html not found.")
@@ -124,10 +143,10 @@ async def serve_index() -> FileResponse:
 
 
 if __name__ == "__main__":
+    # Permite iniciar o servidor executando diretamente `python -m backend.main`.
     uvicorn.run(
         "backend.main:app",
         host=settings.host,
         port=settings.port,
         reload=False,
     )
-

@@ -1,9 +1,20 @@
+/**
+ * Lógica do frontend da aplicação Curador Musical.
+ *
+ * Responsabilidades:
+ * - Guardar o estado da conversa atual (`conversationId` retornado pelo Foundry).
+ * - Consultar `/api/health` e `/api/agent` ao abrir a página.
+ * - Enviar perguntas para `POST /api/chat` e renderizar respostas em Markdown com segurança.
+ */
+
+// Estado global simples da tela (Single Source of Truth do frontend).
 const state = {
-  conversationId: null,
-  isSending: false,
+  conversationId: null, // `null` indica que a próxima mensagem iniciará uma conversa nova.
+  isSending: false, // Evita envios duplicados enquanto uma requisição ainda está em andamento.
   agentName: "Curador Musical",
 };
 
+// Mapeia os elementos do DOM uma única vez na inicialização para evitar buscas repetidas.
 const elements = {
   sidebar: document.getElementById("sidebar"),
   sidebarBackdrop: document.getElementById("sidebar-backdrop"),
@@ -29,6 +40,11 @@ const elements = {
   instructionsContent: document.getElementById("instructions-content"),
 };
 
+/**
+ * Converte caracteres especiais em entidades HTML.
+ * IMPORTANTE (Segurança / prevenção de XSS): fazemos isso ANTES de aplicar
+ * as tags de Markdown para impedir que qualquer `<script>` vindo de fora execute na página.
+ */
 function escapeHtml(text) {
   return text
     .replaceAll("&", "&amp;")
@@ -38,6 +54,7 @@ function escapeHtml(text) {
     .replaceAll("'", "&#39;");
 }
 
+/** Formata marcações inline (`código`, **negrito**, *itálico*) em uma linha já escapada. */
 function formatInlineMarkdown(escapedLine) {
   return escapedLine
     .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -45,11 +62,15 @@ function formatInlineMarkdown(escapedLine) {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }
 
+/**
+ * Converte texto Markdown simples (títulos, listas numeradas/com marcadores,
+ * citações e parágrafos) para HTML seguro sem precisar de bibliotecas externas.
+ */
 function renderMarkdown(markdownText) {
   const escaped = escapeHtml(markdownText || "").replace(/\r\n/g, "\n");
   const lines = escaped.split("\n");
   const html = [];
-  let listType = null;
+  let listType = null; // Guarda se estamos dentro de `<ol>` ou `<ul>` no momento.
 
   const closeList = () => {
     if (listType) {
@@ -66,6 +87,7 @@ function renderMarkdown(markdownText) {
       continue;
     }
 
+    // Títulos: `#`, `##` ou `###`
     const headingMatch = line.match(/^(#{1,3})\s+(.+)$/);
     if (headingMatch) {
       closeList();
@@ -74,6 +96,7 @@ function renderMarkdown(markdownText) {
       continue;
     }
 
+    // Listas numeradas (ex.: faixas de playlist `1. Música — Artista`)
     const orderedMatch = line.match(/^\d+\.\s+(.+)$/);
     if (orderedMatch) {
       if (listType !== "ol") {
@@ -85,6 +108,7 @@ function renderMarkdown(markdownText) {
       continue;
     }
 
+    // Listas com marcadores (`- item` ou `* item`)
     const unorderedMatch = line.match(/^[-*]\s+(.+)$/);
     if (unorderedMatch) {
       if (listType !== "ul") {
@@ -96,6 +120,7 @@ function renderMarkdown(markdownText) {
       continue;
     }
 
+    // Citação (`> texto`). Note que `>` já foi escapado para `&gt;` por `escapeHtml`.
     const quoteMatch = line.match(/^&gt;\s?(.*)$/);
     if (quoteMatch) {
       closeList();
@@ -126,6 +151,7 @@ function setSidebarOpen(isOpen) {
   elements.sidebarBackdrop.classList.toggle("visible", isOpen);
 }
 
+/** Ajusta automaticamente a altura do `<textarea>` conforme o usuário digita. */
 function autoResizeInput() {
   const input = elements.messageInput;
   input.style.height = "auto";
@@ -136,6 +162,7 @@ function scrollToBottom() {
   elements.messagesContainer.scrollTop = elements.messagesContainer.scrollHeight;
 }
 
+/** Cria e adiciona uma bolha de mensagem (do usuário ou do agente) na tela. */
 function appendMessage(role, content) {
   elements.welcomeState.classList.add("hidden");
 
@@ -149,6 +176,7 @@ function appendMessage(role, content) {
   author.textContent = role === "user" ? "Você" : state.agentName;
   meta.appendChild(author);
 
+  // Respostas do agente ganham um botão "Copiar" para facilitar copiar a playlist gerada.
   if (role === "assistant") {
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -175,6 +203,7 @@ function appendMessage(role, content) {
     bubble.classList.add("markdown-body");
     bubble.innerHTML = renderMarkdown(content);
   } else {
+    // Mensagens do usuário usam `textContent` para exibir texto puro sem interpretar HTML.
     bubble.textContent = content;
   }
 
@@ -185,6 +214,7 @@ function appendMessage(role, content) {
   return row;
 }
 
+/** Mostra a animação de "Selecionando faixas..." enquanto aguardamos o backend. */
 function appendTypingIndicator() {
   elements.welcomeState.classList.add("hidden");
 
@@ -221,6 +251,7 @@ function updateConversationLabel() {
   elements.conversationLabel.textContent = `Conversa ativa • #${shortId}`;
 }
 
+/** Limpa o histórico visual e zera `conversationId` para iniciar outra thread no Foundry. */
 function resetChat() {
   state.conversationId = null;
   hideError();
@@ -233,6 +264,7 @@ function resetChat() {
   setSidebarOpen(false);
 }
 
+/** Consulta `GET /api/health` e atualiza o cartão de status na barra lateral. */
 async function fetchHealthStatus() {
   try {
     const response = await fetch("/api/health");
@@ -260,6 +292,7 @@ async function fetchHealthStatus() {
   }
 }
 
+/** Carrega o conteúdo de `agentInstructions.md` via `GET /api/agent` para o modal. */
 async function loadAgentInstructions() {
   try {
     const response = await fetch("/api/agent");
@@ -272,6 +305,12 @@ async function loadAgentInstructions() {
   }
 }
 
+/**
+ * Fluxo principal de envio:
+ * 1. Exibe a mensagem do usuário e o indicador de carregamento.
+ * 2. Envia `{ message, conversation_id }` para `POST /api/chat`.
+ * 3. Atualiza `state.conversationId` e renderiza a resposta do agente.
+ */
 async function sendMessage(rawText) {
   const message = rawText.trim();
   if (!message || state.isSending) {
@@ -322,6 +361,7 @@ async function sendMessage(rawText) {
   }
 }
 
+/** Conecta todos os eventos de clique, formulário e teclado da interface. */
 function bindEvents() {
   elements.chatForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -330,6 +370,7 @@ function bindEvents() {
 
   elements.messageInput.addEventListener("input", autoResizeInput);
 
+  // Enter envia a mensagem; Shift + Enter insere quebra de linha no campo.
   elements.messageInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
@@ -337,6 +378,7 @@ function bindEvents() {
     }
   });
 
+  // Botões de sugestão rápida na barra lateral e na tela inicial.
   document.querySelectorAll("[data-prompt]").forEach((button) => {
     button.addEventListener("click", () => {
       const prompt = button.getAttribute("data-prompt");
@@ -360,6 +402,7 @@ function bindEvents() {
   elements.closeModalBtn.addEventListener("click", () => {
     elements.instructionsModal.classList.add("hidden");
   });
+  // Fecha o modal ao clicar no fundo escuro fora do cartão.
   elements.instructionsModal.addEventListener("click", (event) => {
     if (event.target === elements.instructionsModal) {
       elements.instructionsModal.classList.add("hidden");
@@ -373,7 +416,7 @@ function bindEvents() {
   });
 }
 
+// Inicialização da página: registra eventos e busca status e instruções no backend.
 bindEvents();
 fetchHealthStatus();
 loadAgentInstructions();
-

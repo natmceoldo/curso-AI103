@@ -1,26 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
+  <!-- Garante que o layout se adapte corretamente a celulares e tablets -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Curador Musical • DJ Virtual</title>
+
+  <!-- Fontes do Google Fonts (se estiver offline, o CSS usa fontes do sistema como fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
+  <!-- Folha de estilos servida pelo FastAPI na rota /css -->
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
+
 <body>
+  <!-- Contêiner principal: divide a tela em barra lateral (aside) + área de chat (main) -->
   <div class="app-shell">
-    <!-- Mobile backdrop -->
+    <!-- Fundo escuro usado no celular quando o menu lateral está aberto -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Sidebar -->
+    <!-- Barra lateral com status do agente, sugestões prontas e botão de instruções -->
     <aside id="sidebar" class="sidebar" aria-label="Painel do Curador">
       <div class="sidebar-header">
         <div class="brand">
+          <!-- Ícone decorativo de disco de vinil feito apenas com CSS -->
           <div class="vinyl-badge" aria-hidden="true">
             <span class="vinyl-disc"></span>
           </div>
@@ -29,16 +36,19 @@
             <p class="brand-subtitle">DJ Virtual • Microsoft Foundry</p>
           </div>
         </div>
+        <!-- Botão visível apenas em telas pequenas para fechar a barra lateral -->
         <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Fechar menu">
           ✕
         </button>
       </div>
 
+      <!-- Reinicia o conversation_id para começar uma nova conversa do zero -->
       <button id="new-chat-btn" class="primary-action-btn" type="button">
         <span aria-hidden="true">＋</span>
         <span>Nova Sessão</span>
       </button>
 
+      <!-- Cartão alimentado pela rota GET /api/health -->
       <section class="status-card" aria-label="Status da conexão">
         <div class="status-row">
           <span class="status-label">Foundry Agent</span>
@@ -48,38 +58,26 @@
         <p id="status-message" class="status-message">Conectando ao projeto no Microsoft Foundry.</p>
       </section>
 
+      <!-- Atalhos de prompts: o atributo `data-prompt` guarda o texto que o JS envia ao clicar -->
       <section class="presets-section" aria-label="Sugestões rápidas">
         <h2 class="section-heading">Começar com uma vibe</h2>
         <div class="preset-list">
-          <button
-            class="preset-btn"
-            type="button"
-            data-prompt="Me recomenda algo bom para ouvir agora."
-          >
+          <button class="preset-btn" type="button" data-prompt="Me recomenda algo bom para ouvir agora.">
             <span class="preset-emoji" aria-hidden="true">🎧</span>
             <span>Modo Descoberta (deixe o DJ perguntar)</span>
           </button>
-          <button
-            class="preset-btn"
-            type="button"
-            data-prompt="Cria uma playlist de rock nacional anos 90 para um churrasco com amigos."
-          >
+          <button class="preset-btn" type="button"
+            data-prompt="Cria uma playlist de rock nacional anos 90 para um churrasco com amigos.">
             <span class="preset-emoji" aria-hidden="true">🎸</span>
             <span>Rock Nacional 90s para Churrasco</span>
           </button>
-          <button
-            class="preset-btn"
-            type="button"
-            data-prompt="Quero uma playlist focada em lo-fi, ambient e jazz instrumental para estudar à noite."
-          >
+          <button class="preset-btn" type="button"
+            data-prompt="Quero uma playlist focada em lo-fi, ambient e jazz instrumental para estudar à noite.">
             <span class="preset-emoji" aria-hidden="true">🌙</span>
             <span>Estudo Noturno (Lo-fi &amp; Jazz)</span>
           </button>
-          <button
-            class="preset-btn"
-            type="button"
-            data-prompt="Monte uma seleção energética com BPM alto para corrida de 45 minutos."
-          >
+          <button class="preset-btn" type="button"
+            data-prompt="Monte uma seleção energética com BPM alto para corrida de 45 minutos.">
             <span class="preset-emoji" aria-hidden="true">⚡</span>
             <span>Corrida 45 min • Alto BPM</span>
           </button>
@@ -93,7 +91,7 @@
       </div>
     </aside>
 
-    <!-- Main Chat Area -->
+    <!-- Área principal da conversa -->
     <main class="chat-main">
       <header class="chat-header">
         <div class="header-left">
@@ -112,13 +110,15 @@
         </div>
       </header>
 
+      <!-- Faixa de erro exibida quando a API retorna falha (ex.: .env não configurado) -->
       <div id="error-banner" class="error-banner hidden" role="alert">
         <span id="error-banner-text"></span>
         <button id="dismiss-error-btn" class="icon-btn" type="button" aria-label="Fechar aviso">✕</button>
       </div>
 
+      <!-- Região onde as mensagens do usuário e do agente são inseridas dinamicamente -->
       <section id="messages-container" class="messages-container" aria-live="polite">
-        <!-- Welcome State -->
+        <!-- Estado inicial exibido antes da primeira mensagem -->
         <div id="welcome-state" class="welcome-state">
           <div class="welcome-hero">
             <div class="equalizer" aria-hidden="true">
@@ -132,27 +132,18 @@
           </div>
 
           <div class="welcome-cards">
-            <button
-              class="welcome-card"
-              type="button"
-              data-prompt="Estou dirigindo à noite na estrada e quero algo atmosférico com synthwave e indie rock."
-            >
+            <button class="welcome-card" type="button"
+              data-prompt="Estou dirigindo à noite na estrada e quero algo atmosférico com synthwave e indie rock.">
               <strong>Direção Noturna</strong>
               <span>Synthwave &amp; indie rock atmosférico</span>
             </button>
-            <button
-              class="welcome-card"
-              type="button"
-              data-prompt="Quero descobrir artistas parecidos com Clube da Esquina e Tame Impala."
-            >
+            <button class="welcome-card" type="button"
+              data-prompt="Quero descobrir artistas parecidos com Clube da Esquina e Tame Impala.">
               <strong>Fusão de Referências</strong>
               <span>Clube da Esquina encontra Tame Impala</span>
             </button>
-            <button
-              class="welcome-card"
-              type="button"
-              data-prompt="Build an energetic 12-track funk and soul playlist for cooking dinner."
-            >
+            <button class="welcome-card" type="button"
+              data-prompt="Build an energetic 12-track funk and soul playlist for cooking dinner.">
               <strong>Playlist em Inglês</strong>
               <span>12 faixas de funk &amp; soul para cozinhar</span>
             </button>
@@ -160,17 +151,13 @@
         </div>
       </section>
 
+      <!-- Formulário fixo no rodapé para digitar e enviar mensagens -->
       <footer class="composer-wrapper">
         <form id="chat-form" class="composer-form">
           <label for="message-input" class="sr-only">Mensagem para o Curador Musical</label>
-          <textarea
-            id="message-input"
-            class="composer-input"
-            rows="1"
-            placeholder="Peça uma playlist, descreva sua vibe ou cite um artista..."
-            maxlength="4000"
-            required
-          ></textarea>
+          <textarea id="message-input" class="composer-input" rows="1"
+            placeholder="Peça uma playlist, descreva sua vibe ou cite um artista..." maxlength="4000"
+            required></textarea>
           <button id="send-btn" class="send-btn" type="submit" aria-label="Enviar mensagem">
             <span>Enviar</span>
             <span aria-hidden="true">↗</span>
@@ -183,8 +170,9 @@
     </main>
   </div>
 
-  <!-- Agent Instructions Modal -->
-  <div id="instructions-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- Modal que mostra o conteúdo de agentInstructions.md carregado de GET /api/agent -->
+  <div id="instructions-modal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="modal-title">Instruções do Agente (agentInstructions.md)</h2>
@@ -196,7 +184,8 @@
     </div>
   </div>
 
+  <!-- Script carregado como módulo ES6 (`type="module"`) para manter escopo isolado -->
   <script type="module" src="/js/app.js"></script>
 </body>
-</html>
 
+</html>
