@@ -1,0 +1,5 @@
+agent-framework
+azure-identity
+python-dotenv
+pydantic
+spotipy
