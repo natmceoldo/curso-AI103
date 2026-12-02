@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitação de Reembolso com Agente de IA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="app-header">
+      <div class="header-badge">Lab 07 · Agent Framework (Simulação Didática)</div>
+      <h1>Solicitação de Reembolso com Agente de IA</h1>
+      <p class="header-subtitle">
+        Interface didática que simula o fluxo do <code>AgenteReembolso</code> e da ferramenta
+        <code>submit_claim</code> sobre os dados de despesas.
+      </p>
+    </header>
+
+    <main class="main-grid">
+      <!-- Coluna Esquerda: Tabela de despesas + Formulário + Comando -->
+      <section class="left-column" aria-label="Entrada de dados e comando">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>1. Despesas Registradas</h2>
+              <p class="card-description">Dados equivalentes ao arquivo <code>data.txt</code>.</p>
+            </div>
+            <button type="button" id="reset-expenses-btn" class="btn btn-secondary">
+              Restaurar padrão
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table id="expenses-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descrição</th>
+                  <th class="col-amount">Valor</th>
+                  <th class="col-action">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-tbody">
+                <!-- Preenchido via script.js -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" class="total-label">Total acumulado (<span id="items-count">0</span> itens)</td>
+                  <td class="col-amount total-value" id="table-total">0.00</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <form id="add-expense-form" class="expense-form" novalidate>
+            <h3>Adicionar nova despesa</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expense-date">Data</label>
+                <input
+                  type="text"
+                  id="expense-date"
+                  name="date"
+                  placeholder="Ex: 08-Mar-2025"
+                  required
+                >
+              </div>
+              <div class="form-group">
+                <label for="expense-description">Descrição</label>
+                <input
+                  type="text"
+                  id="expense-description"
+                  name="description"
+                  placeholder="Ex: lunch"
+                  required
+                >
+              </div>
+              <div class="form-group form-group-amount">
+                <label for="expense-amount">Valor</label>
+                <input
+                  type="number"
+                  id="expense-amount"
+                  name="amount"
+                  step="0.01"
+                  min="0.01"
+                  placeholder="Ex: 45.00"
+                  required
+                >
+              </div>
+              <div class="form-group form-group-submit">
+                <button type="submit" class="btn btn-outline">+ Adicionar</button>
+              </div>
+            </div>
+            <p id="form-feedback" class="form-feedback" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>2. Comando para o Agente</h2>
+              <p class="card-description">Instrução enviada ao agente junto com a lista de despesas.</p>
+            </div>
+          </div>
+
+          <form id="agent-command-form" class="command-form" novalidate>
+            <div class="form-group">
+              <label for="agent-prompt">Prompt do usuário</label>
+              <input
+                type="text"
+                id="agent-prompt"
+                name="prompt"
+                value="Enviar solicitação de reembolso"
+                required
+              >
+            </div>
+            <div class="command-actions">
+              <button type="submit" id="run-agent-btn" class="btn btn-primary">
+                Executar Agente
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Coluna Direita: Painel lateral de saída -->
+      <aside class="right-column" aria-label="Painel lateral de saída do agente">
+        <div class="card output-card">
+          <div class="card-header">
+            <div>
+              <h2>3. Saída da Ferramenta <code>submit_claim</code></h2>
+              <p class="card-description">Simulação do e-mail gerado e resposta final do agente.</p>
+            </div>
+            <span id="agent-status-badge" class="status-badge status-idle">Aguardando</span>
+          </div>
+
+          <div id="output-empty-state" class="empty-state">
+            <p>
+              Nenhuma execução realizada ainda. Clique em <strong>Executar Agente</strong>
+              para simular a chamada da ferramenta <code>submit_claim</code>.
+            </p>
+          </div>
+
+          <div id="output-result" class="output-result is-hidden">
+            <div class="tool-call-tag">
+              Chamada simulada: <code>submit_claim(to, subject, body)</code>
+            </div>
+
+            <div class="email-preview">
+              <div class="email-header-row">
+                <span class="email-label">Para:</span>
+                <span id="email-to" class="email-value">reembolso@contoso.com</span>
+              </div>
+              <div class="email-header-row">
+                <span class="email-label">Assunto:</span>
+                <span id="email-subject" class="email-value">Solicitação de Reembolso</span>
+              </div>
+
+              <div class="email-body">
+                <p id="email-intro" class="email-intro"></p>
+                <p class="email-section-title">Itens discriminados:</p>
+                <ul id="email-items-list" class="email-items-list"></ul>
+                <div class="email-total-box">
+                  <span>Valor Total Calculado:</span>
+                  <strong id="email-total">0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="agent-final-box">
+              <div class="agent-final-header">
+                <span class="agent-name"># AgenteReembolso</span>
+                <span id="execution-timestamp" class="execution-time"></span>
+              </div>
+              <p id="agent-final-message" class="agent-final-message"></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
+
