@@ -214,3 +214,8 @@ python spotify_agent.py
 | `POST` | `/api/spotify/disconnect` | Remove o arquivo `.cache` local para trocar de conta Spotify. |
 | `POST` | `/api/sessions` | Cria uma nova sessão de conversa (`AgentSession`). |
 | `POST` | `/api/chat/stream` | Envia a mensagem do usuário e transmite eventos SSE (`session`, `tool_call`, `tool_result`, `delta`, `done`, `error`). |
+
+
+## Se tudo der certo
+Print da tela com exemplo da aplicação rodando.
+![Print](printscreen.png)
