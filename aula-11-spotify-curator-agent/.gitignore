@@ -1,0 +1,40 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+ENV/
+env/
+
+# Cache e arquivos compilados Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Variáveis de ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Cache de tokens OAuth do Spotify (Spotipy)
+.cache
+.cache-*
+.spotipy_cache*
+
+# Logs e arquivos temporários
+*.log
+logs/
+tmp/
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
