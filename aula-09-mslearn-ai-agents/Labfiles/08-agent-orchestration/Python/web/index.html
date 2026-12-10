@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orquestração Multiagente — Fábrica de Conteúdo</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Biblioteca leve para renderizar o Markdown do Redator na tela -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <span class="badge">AI-103 • Sequential Workflow</span>
+        <h1 id="titulo-tema">Carregando execução...</h1>
+      </div>
+      <div class="meta-cards">
+        <div class="meta-item">
+          <span class="meta-label">Modelo</span>
+          <strong id="meta-modelo">—</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Duração Total</span>
+          <strong id="meta-duracao">—</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Data</span>
+          <strong id="meta-data">—</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Barra de navegação visual do pipeline -->
+    <section class="pipeline-nav" aria-label="Etapas do Workflow">
+      <div class="pipeline-steps" id="pipeline-steps"></div>
+    </section>
+
+    <!-- Barra de ações rápidas -->
+    <section class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-view="timeline">Fluxo Completo (Interações)</button>
+        <button class="tab-btn" data-view="article">Artigo Final (Markdown)</button>
+      </div>
+      <div class="actions">
+        <button id="btn-copiar-md" class="btn btn-secondary">Copiar Markdown</button>
+        <button id="btn-baixar-md" class="btn btn-primary">Baixar .md</button>
+      </div>
+    </section>
+
+    <!-- Visão 1: Timeline das interações entre os agentes -->
+    <section id="view-timeline" class="view-section active">
+      <div id="timeline-container" class="timeline"></div>
+    </section>
+
+    <!-- Visão 2: Artigo final renderizado e código-fonte -->
+    <section id="view-article" class="view-section">
+      <div class="article-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Pré-visualização Renderizada</h2>
+          </div>
+          <div id="markdown-rendered" class="markdown-body"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Código-Fonte Markdown</h2>
+          </div>
+          <pre id="markdown-raw" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carrega os dados exportados pelo Python -->
+  <script src="../output/dados_execucao.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
