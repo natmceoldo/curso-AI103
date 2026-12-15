@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Insira seu nome] | Portfólio Desenvolvedor(a)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <style>
+    /* =====================================================================
+       1. VARIÁVEIS DE TEMA E CORES (Personalize a cor principal aqui!)
+       ===================================================================== */
+    :root {
+      --bg-color: #050505;
+      --bg-gradient: radial-gradient(circle at 25% 25%, rgba(124, 58, 237, 0.16) 0%, transparent 28%),
+                     radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 25%),
+                     linear-gradient(135deg, #050505, #0f0f1a, #000000);
+      --nav-bg: rgba(22, 24, 26, 0.72);
+      --nav-bg-scroll: rgba(15, 15, 26, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.035);
+      --card-border: rgba(105, 50, 245, 0.28);
+      --form-bg: rgba(255, 255, 255, 0.05);
+      --text-color: #F4FAFF;
+      --muted-text: #b8c2cc;
+      --main-color: #6932f5;       /* Cor principal (Roxo) */
+      --main-color-light: #9366ff; /* Cor de destaque claro */
+      --shadow-glow: 0 10px 30px rgba(105, 50, 245, 0.22);
+    }
+
+    body.light-theme {
+      --bg-color: #f6f4ff;
+      --bg-gradient: radial-gradient(circle at 20% 20%, rgba(105, 50, 245, 0.12) 0%, transparent 30%),
+                     radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.1) 0%, transparent 25%),
+                     linear-gradient(135deg, #f8f7ff, #efeaff, #ffffff);
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --nav-bg-scroll: rgba(255, 255, 255, 0.95);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(105, 50, 245, 0.22);
+      --form-bg: #ffffff;
+      --text-color: #16181a;
+      --muted-text: #4a5568;
+      --shadow-glow: 0 10px 28px rgba(105, 50, 245, 0.14);
+    }
+
+    /* =====================================================================
+       2. RESET E ESTILOS GERAIS
+       ===================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      list-style: none;
+      text-decoration: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-color);
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background-color: var(--bg-color);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--main-color);
+      border-radius: 3px;
+    }
+
+    /* =====================================================================
+       3. HEADER E NAVEGAÇÃO
+       ===================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 9%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(105, 50, 245, 0.12);
+      transition: all 0.35s ease;
+    }
+
+    header.sticky {
+      padding: 13px 9%;
+      background: var(--nav-bg-scroll);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-color);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--main-color);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .navbar a {
+      color: var(--text-color);
+      font-size: 0.96rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .navbar a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: var(--main-color);
+      transition: width 0.3s ease;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      color: var(--main-color-light);
+    }
+
+    .navbar a:hover::after,
+    .navbar a.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .theme-btn-mobile,
+    .menu-btn {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      z-index: 1001;
+    }
+
+    /* =====================================================================
+       4. SEÇÃO PRINCIPAL (HERO)
+       ===================================================================== */
+    .container-emphasis {
+      min-height: 100vh;
+      padding: 130px 9% 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .home {
+      flex: 1;
+      max-width: 640px;
+    }
+
+    .home-text span {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(105, 50, 245, 0.16);
+      border: 1px solid rgba(105, 50, 245, 0.38);
+      color: var(--main-color-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .home-text h1 {
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(90deg, var(--text-color), var(--main-color-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .home-text p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--muted-text);
+      margin-bottom: 2rem;
+    }
+
+    .main-bnt {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .bnt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      background: var(--main-color);
+      color: #ffffff;
+      border: 2px solid var(--main-color);
+      box-shadow: var(--shadow-glow);
+      transition: all 0.3s ease;
+    }
+
+    .bnt:hover {
+      transform: translateY(-3px);
+      background: transparent;
+      color: var(--text-color);
+    }
+
+    .bnt.two {
+      background: transparent;
+      color: var(--text-color);
+      border: 2px solid var(--card-border);
+      box-shadow: none;
+    }
+
+    .bnt.two:hover {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #ffffff;
+    }
+
+    .share {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .share p {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted-text);
+    }
+
+    .social {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .social a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-color);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .social a:hover {
+      background: var(--main-color);
+      color: #ffffff;
+      transform: translateY(-4px);
+    }
+
+    .home-img {
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(105, 50, 245, 0.35) 0%, rgba(105, 50, 245, 0.04) 70%);
+      border: 2px solid rgba(105, 50, 245, 0.45);
+      box-shadow: 0 0 60px rgba(105, 50, 245, 0.25);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .home-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-placeholder {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .avatar-placeholder .badge-icon {
+      font-size: 4.5rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .avatar-placeholder span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       5. INDICADORES (STATS)
+       ===================================================================== */
+    .stats-section {
+      max-width: 1120px;
+      margin: 0 auto 6rem;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0.5rem 1rem;
+    }
+
+    .stat-number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #6932f5, #b48aff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--muted-text);
+      margin-top: 0.2rem;
+    }
+
+    /* TÍTULOS PADRÃO DE SEÇÃO */
+    .section-subtitle {
+      text-align: center;
+      color: var(--main-color-light);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    /* =====================================================================
+       6. SOBRE MIM
+       ===================================================================== */
+    .container-about-me {
+      max-width: 1200px;
+      margin: 0 auto 7rem;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+    }
+
+    .about-visual {
+      width: 380px;
+      height: 380px;
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-me {
+      max-width: 620px;
+    }
+
+    .about-me h4 {
+      color: var(--main-color-light);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .about-me h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-me p {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--muted-text);
+    }
+
+    /* =====================================================================
+       7. HARD SKILLS
+       ===================================================================== */
+    .container-skills {
+      max-width: 1200px;
+      margin: 0 auto 7rem;
+      padding: 0 5%;
+    }
+
+    .skills {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .superior-skills,
+    .lower-skills {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 1.1rem;
+    }
+
+    .skill-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.3rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-6px);
+      border-color: var(--main-color);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .skill-box img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .skill-box span {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-color);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       8. CONQUISTAS E CERTIFICAÇÕES
+       ===================================================================== */
+    .container-awards {
+      max-width: 1200px;
+      margin: 0 auto 7rem;
+      padding: 0 5%;
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .award-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .award-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--main-color);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .medal-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .medal-gold {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    .medal-silver {
+      background: rgba(203, 213, 225, 0.16);
+      border: 1px solid rgba(203, 213, 225, 0.45);
+    }
+
+    .medal-bronze {
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+    }
+
+    .award-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .award-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted-text);
+    }
+
+    /* =====================================================================
+       9. TIMELINE (EXPERIÊNCIAS & EDUCAÇÃO)
+       ===================================================================== */
+    .timeline {
+      max-width: 1200px;
+      margin: 0 auto 7rem;
+      padding: 0 5%;
+    }
+
+    .timeline-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .timeline-column-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .timeline-column-header .icon-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(105, 50, 245, 0.18);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .timeline-column-header h4 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .timeline-list {
+      border-left: 2px solid rgba(105, 50, 245, 0.45);
+      padding-left: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .box-timeline {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      transition: all 0.3s ease;
+    }
+
+    .box-timeline:hover {
+      border-color: var(--main-color);
+      transform: translateX(4px);
+    }
+
+    .box-timeline::before {
+      content: '';
+      position: absolute;
+      left: -2.08rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--main-color);
+      border: 3px solid var(--bg-color);
+      box-shadow: 0 0 0 3px rgba(105, 50, 245, 0.35);
+    }
+
+    .box-timeline.current::before {
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+    }
+
+    .box-timeline .period {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--main-color-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge-current {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    .box-timeline h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .box-timeline p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted-text);
+    }
+
+    /* =====================================================================
+       10. PORTFÓLIO DE PROJETOS
+       ===================================================================== */
+    .container-portfolio {
+      max-width: 1240px;
+      margin: 0 auto 7rem;
+      padding: 0 5%;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .box-projects {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s ease;
+    }
+
+    .box-projects:hover {
+      transform: translateY(-8px);
+      border-color: var(--main-color);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .box-projects.hidden-project {
+      display: none;
+    }
+
+    .image-project {
+      width: 100%;
+      height: 195px;
+      background: linear-gradient(135deg, rgba(105, 50, 245, 0.35), rgba(22, 24, 26, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-project img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-fallback-banner {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-body h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-body p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--muted-text);
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .project-tags span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(105, 50, 245, 0.16);
+      color: var(--main-color-light);
+      border: 1px solid rgba(105, 50, 245, 0.3);
+    }
+
+    .button-and-icons-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(105, 50, 245, 0.18);
+    }
+
+    .btn-visit {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--main-color);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 0.25s ease;
+    }
+
+    .btn-visit:hover {
+      opacity: 0.88;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .project-links a {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-color);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .project-links a:hover {
+      background: var(--main-color);
+      color: #fff;
+    }
+
+    .all-projects {
+      margin-top: 2.8rem;
+      text-align: center;
+    }
+
+    .bnt-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 12px 26px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--card-border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bnt-all:hover {
+      background: var(--main-color);
+      color: #ffffff;
+      border-color: var(--main-color);
+    }
+
+    /* =====================================================================
+       11. CONTATO
+       ===================================================================== */
+    .container-contact {
+      max-width: 1120px;
+      margin: 0 auto 5rem;
+      padding: 0 5%;
+    }
+
+    .container-secondary-contact {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: start;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.8rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .forms-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .forms-contact input,
+    .forms-contact textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--form-bg);
+      color: var(--text-color);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .forms-contact input:focus,
+    .forms-contact textarea:focus {
+      border-color: var(--main-color);
+    }
+
+    .forms-contact button {
+      height: 50px;
+      border-radius: 12px;
+      border: none;
+      background: var(--main-color);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      transition: all 0.3s ease;
+    }
+
+    .forms-contact button:hover {
+      background: var(--main-color-light);
+      transform: translateY(-2px);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.3rem;
+    }
+
+    .form-status.success {
+      color: #4ade80;
+    }
+
+    .contact-content {
+      border-left: 1px solid rgba(105, 50, 245, 0.28);
+      padding-left: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(105, 50, 245, 0.16);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .info-wrapper h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .info-wrapper a,
+    .info-wrapper p {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      word-break: break-word;
+    }
+
+    .info-wrapper a:hover {
+      color: var(--main-color-light);
+    }
+
+    /* =====================================================================
+       12. BOTÃO FLUTUANTE DE TEMA & FOOTER
+       ===================================================================== */
+    .fixed-icon {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--nav-bg-scroll);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      font-size: 1.4rem;
+      transition: transform 0.3s ease;
+    }
+
+    .fixed-icon:hover {
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      border-top: 1px solid rgba(105, 50, 245, 0.16);
+      color: var(--muted-text);
+      font-size: 0.9rem;
+    }
+
+    /* =====================================================================
+       13. RESPONSIVIDADE
+       ===================================================================== */
+    @media screen and (max-width: 1149px) {
+      .superior-skills,
+      .lower-skills {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 0.6rem;
+      }
+
+      .skill-box {
+        min-width: 115px;
+        flex: 0 0 auto;
+      }
+
+      .awards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portfolio {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .container-secondary-contact {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-content {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(105, 50, 245, 0.25);
+        padding-top: 1.8rem;
+      }
+    }
+
+    @media screen and (max-width: 930px) {
+      header {
+        padding: 1rem 5%;
+      }
+
+      .menu-btn,
+      .theme-btn-mobile {
+        display: flex;
+      }
+
+      .navbar {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        padding: 6rem 2rem 2rem;
+        top: 0;
+        left: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--nav-bg-scroll);
+        backdrop-filter: blur(20px);
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        gap: 0.6rem;
+      }
+
+      .navbar.open {
+        left: 0;
+      }
+
+      .navbar a {
+        display: block;
+        padding: 1rem 1.4rem;
+        font-size: 1.15rem;
+        border-radius: 12px;
+        background: rgba(105, 50, 245, 0.08);
+      }
+
+      .navbar a::after {
+        display: none;
+      }
+
+      .container-emphasis {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 120px;
+      }
+
+      .home-img {
+        width: 320px;
+        height: 320px;
+      }
+
+      .home-text h1 {
+        font-size: 3rem;
+      }
+
+      .main-bnt,
+      .share {
+        justify-content: center;
+      }
+
+      .container-about-me {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-visual {
+        width: 310px;
+        height: 310px;
+      }
+
+      .timeline-boxes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .stats-section {
+        flex-direction: column;
+        gap: 1.5rem;
+        margin: 0 5% 5rem;
+      }
+
+      .portfolio,
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fixed-icon {
+        display: none;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .home-img {
+        width: 260px;
+        height: 260px;
+      }
+
+      .home-text h1 {
+        font-size: 2.3rem;
+      }
+
+      .container-secondary-contact {
+        padding: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. CABEÇALHO / MENU ==================== -->
+  <header id="header">
+    <a href="#" class="logo">💻 [SeuNome]<span></span></a>
+
+    <ul class="navbar" id="navbar">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about-me">Sobre mim</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#awards">Conquistas</a></li>
+      <li><a href="#timeline">Trajetória</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#container-contact">Contato</a></li>
+    </ul>
+
+    <div class="header-actions">
+      <button class="theme-btn-mobile" id="themeToggleMobile" aria-label="Alternar tema">🌓</button>
+      <div class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. SEÇÃO DE DESTAQUE (HERO) ==================== -->
+  <div class="container-emphasis" id="home">
+    <section class="home">
+      <div class="home-text">
+        <span>[Insira seu cargo ou área de atuação]</span>
+        <h1>[Insira seu nome completo]</h1>
+        <p>
+          [Insira uma frase curta sobre você, seus interesses na tecnologia e o que o visitante encontrará no seu portfólio.]
+        </p>
+
+        <div class="main-bnt">
+          <a href="curriculo.pdf" class="bnt" download>Baixar CV</a>
+          <a href="#portfolio" class="bnt two">Meus projetos</a>
+        </div>
+      </div>
+
+      <div class="share">
+        <p>Minhas redes:</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" title="LinkedIn">in</a>
+          <a href="https://github.com/" target="_blank" rel="noreferrer" title="GitHub">GH</a>
+          <a href="https://linktr.ee/" target="_blank" rel="noreferrer" title="Portfólio / Links">🔗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-img">
+      <img src="foto-perfil.png" alt="Foto de Perfil" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="avatar-placeholder" style="display:none;">
+        <span class="badge-icon">👨‍💻</span>
+        <span>[Insira sua foto]</span>
+        <span>(foto-perfil.png)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. INDICADORES / NÚMEROS ==================== -->
+  <section class="stats-section">
+    <div class="stat-item">
+      <h2 class="stat-number">[+0]</h2>
+      <p class="stat-label">[Indicador 1 — ex.: Projetos]</p>
+    </div>
+    <div class="stat-item">
+      <h2 class="stat-number">[+0]</h2>
+      <p class="stat-label">[Indicador 2 — ex.: Anos de estudo]</p>
+    </div>
+    <div class="stat-item">
+      <h2 class="stat-number">[0]</h2>
+      <p class="stat-label">[Indicador 3 — ex.: Certificações]</p>
+    </div>
+    <div class="stat-item">
+      <h2 class="stat-number">[+0]</h2>
+      <p class="stat-label">[Indicador 4 — ex.: Tecnologias]</p>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SOBRE MIM ==================== -->
+  <section class="container-about-me" id="about-me">
+    <div class="about-visual">
+      <img src="sobre-mim.png" alt="Sobre mim" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="avatar-placeholder" style="display:none;">
+        <span class="badge-icon">🚀</span>
+        <span>[Insira uma imagem]</span>
+        <span>(sobre-mim.png)</span>
+      </div>
+    </div>
+
+    <article class="about-me">
+      <h4>Quem sou eu?</h4>
+      <h2>[Insira seu nome], [insira seu título profissional].</h2>
+      <p>
+        [Escreva aqui sua apresentação pessoal: sua formação atual, principais tecnologias que você domina, projetos que gosta de construir e seus objetivos profissionais.]
+      </p>
+    </article>
+  </section>
+
+  <!-- ==================== 5. HARD SKILLS ==================== -->
+  <section class="container-skills" id="skills">
+    <p class="section-subtitle">Conheça minhas</p>
+    <h2 class="section-title">Hard Skills</h2>
+
+    <div class="skills">
+      <div class="superior-skills" id="superiorSkills"></div>
+      <div class="lower-skills" id="lowerSkills"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CONQUISTAS & CERTIFICAÇÕES ==================== -->
+  <section class="container-awards" id="awards">
+    <p class="section-subtitle">Destaques &</p>
+    <h2 class="section-title">Conquistas</h2>
+
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="medal-badge medal-gold">🥇</div>
+        <h3>[Insira a conquista ou evento] | [Ano]</h3>
+        <p>[Descreva brevemente o prêmio, certificado ou destaque alcançado e o que você realizou.]</p>
+      </div>
+      <div class="award-card">
+        <div class="medal-badge medal-gold">🏆</div>
+        <h3>[Insira a conquista ou evento] | [Ano]</h3>
+        <p>[Descreva brevemente o prêmio, certificado ou destaque alcançado e o que você realizou.]</p>
+      </div>
+      <div class="award-card">
+        <div class="medal-badge medal-silver">🥈</div>
+        <h3>[Insira a conquista ou evento] | [Ano]</h3>
+        <p>[Descreva brevemente o prêmio, certificado ou destaque alcançado e o que você realizou.]</p>
+      </div>
+      <div class="award-card">
+        <div class="medal-badge medal-bronze">📜</div>
+        <h3>[Insira a conquista ou evento] | [Ano]</h3>
+        <p>[Descreva brevemente o prêmio, certificado ou destaque alcançado e o que você realizou.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. EXPERIÊNCIAS & EDUCAÇÃO ==================== -->
+  <section class="timeline" id="timeline">
+    <p class="section-subtitle">Minha trajetória</p>
+    <h2 class="section-title">Experiências & Educação</h2>
+
+    <div class="timeline-boxes">
+      <!-- Coluna Esquerda: Experiências -->
+      <div>
+        <div class="timeline-column-header">
+          <div class="icon-pill">💼</div>
+          <h4>Experiências</h4>
+        </div>
+        <div class="timeline-list">
+          <div class="box-timeline current">
+            <span class="period">[Período] | [Empresa / Projeto] <span class="badge-current">Atual</span></span>
+            <h3>[Insira o cargo ou função]</h3>
+            <p>[Descreva suas principais atividades, responsabilidades e tecnologias utilizadas.]</p>
+          </div>
+          <div class="box-timeline">
+            <span class="period">[Período] | [Empresa / Projeto]</span>
+            <h3>[Insira o cargo ou função]</h3>
+            <p>[Descreva suas principais atividades, responsabilidades e tecnologias utilizadas.]</p>
+          </div>
+          <div class="box-timeline">
+            <span class="period">[Período] | [Empresa / Projeto]</span>
+            <h3>[Insira o cargo ou função]</h3>
+            <p>[Descreva suas principais atividades, responsabilidades e tecnologias utilizadas.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Educação -->
+      <div>
+        <div class="timeline-column-header">
+          <div class="icon-pill">🎓</div>
+          <h4>Educação</h4>
+        </div>
+        <div class="timeline-list">
+          <div class="box-timeline">
+            <span class="period">[Período] | [Nome da Instituição]</span>
+            <h3>[Insira o nome do curso ou formação]</h3>
+            <p>[Descreva o foco do curso, competências desenvolvidas ou projetos de conclusão.]</p>
+          </div>
+          <div class="box-timeline">
+            <span class="period">[Período] | [Nome da Instituição]</span>
+            <h3>[Insira o nome do curso ou formação]</h3>
+            <p>[Descreva o foco do curso, competências desenvolvidas ou projetos de conclusão.]</p>
+          </div>
+          <div class="box-timeline">
+            <span class="period">[Período] | [Nome da Instituição]</span>
+            <h3>[Insira o nome do curso ou formação]</h3>
+            <p>[Descreva o foco do curso, competências desenvolvidas ou projetos de conclusão.]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. PORTFÓLIO DE PROJETOS ==================== -->
+  <section class="container-portfolio" id="portfolio">
+    <p class="section-subtitle">Hora de navegar em</p>
+    <h2 class="section-title">Meus projetos</h2>
+
+    <div class="portfolio" id="projectsGrid">
+      <!-- Projeto 1 -->
+      <article class="box-projects">
+        <div class="image-project">
+          <img src="projeto-1.png" alt="[Insira o nome do projeto]" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="project-fallback-banner" style="display:none;">[Insira o nome do projeto]</div>
+        </div>
+        <div class="project-body">
+          <h3>[Insira o nome do projeto]</h3>
+          <p>[Descreva brevemente o objetivo do projeto, qual problema ele resolve e como funciona.]</p>
+          <div class="project-tags">
+            <span>[Tag 1]</span><span>[Tag 2]</span><span>[Tag 3]</span><span>[Tag 4]</span>
+          </div>
+          <div class="button-and-icons-container">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="btn-visit">Ver projeto</a>
+            <div class="project-links">
+              <a href="https://github.com/" target="_blank" rel="noreferrer" title="Código no GitHub">GH</a>
+              <a href="https://www.figma.com/" target="_blank" rel="noreferrer" title="Protótipo Figma">Fg</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projeto 2 -->
+      <article class="box-projects">
+        <div class="image-project">
+          <img src="projeto-2.png" alt="[Insira o nome do projeto]" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="project-fallback-banner" style="display:none;">[Insira o nome do projeto]</div>
+        </div>
+        <div class="project-body">
+          <h3>[Insira o nome do projeto]</h3>
+          <p>[Descreva brevemente o objetivo do projeto, qual problema ele resolve e como funciona.]</p>
+          <div class="project-tags">
+            <span>[Tag 1]</span><span>[Tag 2]</span><span>[Tag 3]</span><span>[Tag 4]</span>
+          </div>
+          <div class="button-and-icons-container">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="btn-visit">Ver projeto</a>
+            <div class="project-links">
+              <a href="https://github.com/" target="_blank" rel="noreferrer" title="Código no GitHub">GH</a>
+              <a href="https://www.figma.com/" target="_blank" rel="noreferrer" title="Protótipo Figma">Fg</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projeto 3 -->
+      <article class="box-projects">
+        <div class="image-project">
+          <img src="projeto-3.png" alt="[Insira o nome do projeto]" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="project-fallback-banner" style="display:none;">[Insira o nome do projeto]</div>
+        </div>
+        <div class="project-body">
+          <h3>[Insira o nome do projeto]</h3>
+          <p>[Descreva brevemente o objetivo do projeto, qual problema ele resolve e como funciona.]</p>
+          <div class="project-tags">
+            <span>[Tag 1]</span><span>[Tag 2]</span><span>[Tag 3]</span><span>[Tag 4]</span>
+          </div>
+          <div class="button-and-icons-container">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="btn-visit">Ver projeto</a>
+            <div class="project-links">
+              <a href="https://github.com/" target="_blank" rel="noreferrer" title="Código no GitHub">GH</a>
+              <a href="https://www.figma.com/" target="_blank" rel="noreferrer" title="Protótipo Figma">Fg</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projeto 4 (Oculto inicialmente — aparece ao clicar em "Todos os projetos") -->
+      <article class="box-projects hidden-project extra-project">
+        <div class="image-project">
+          <img src="projeto-4.png" alt="[Insira o nome do projeto]" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="project-fallback-banner" style="display:none;">[Insira o nome do projeto]</div>
+        </div>
+        <div class="project-body">
+          <h3>[Insira o nome do projeto]</h3>
+          <p>[Descreva brevemente o objetivo do projeto, qual problema ele resolve e como funciona.]</p>
+          <div class="project-tags">
+            <span>[Tag 1]</span><span>[Tag 2]</span><span>[Tag 3]</span><span>[Tag 4]</span>
+          </div>
+          <div class="button-and-icons-container">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="btn-visit">Ver repositório</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="all-projects">
+      <button type="button" class="bnt-all" id="toggleProjectsBtn">
+        Todos os projetos <span>→</span>
+      </button>
+    </article>
+  </section>
+
+  <!-- ==================== 9. CONTATO ==================== -->
+  <section class="container-contact" id="container-contact">
+    <p class="section-subtitle">Ficou interessado(a)?</p>
+    <h2 class="section-title">Entre em contato</h2>
+
+    <div class="container-secondary-contact">
+      <article>
+        <form id="contactForm" class="forms-contact">
+          <input type="text" id="senderName" placeholder="Seu nome" name="name" required />
+          <input type="email" id="senderEmail" placeholder="Seu e-mail" name="email" required />
+          <textarea id="senderMessage" placeholder="Escreva sua mensagem..." name="message" rows="6" required></textarea>
+          <button type="submit">ENVIAR MENSAGEM</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </article>
+
+      <section class="contact-container">
+        <div class="contact-content">
+          <div class="contact-item">
+            <div class="icon-wrapper">👤</div>
+            <div class="info-wrapper">
+              <h3>LinkedIn</h3>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">[Insira seu link do LinkedIn]</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon-wrapper">📍</div>
+            <div class="info-wrapper">
+              <h3>Localização</h3>
+              <p>[Insira sua cidade e estado]</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon-wrapper">✉️</div>
+            <div class="info-wrapper">
+              <h3>E-mail</h3>
+              <a href="mailto:seuemail@exemplo.com" id="targetEmailLink">[Insira seu e-mail]</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon-wrapper">💻</div>
+            <div class="info-wrapper">
+              <h3>GitHub</h3>
+              <a href="https://github.com/" target="_blank" rel="noreferrer">[Insira seu link do GitHub]</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- BOTÃO FLUTUANTE DE TEMA -->
+  <div class="fixed-icon" id="themeToggle" title="Alternar tema claro/escuro">🌓</div>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <p>© 2026 [Insira seu nome]. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- =====================================================================
+       14. JAVASCRIPT (Dados editáveis, Tema, Menu Mobile e Formulário)
+       ===================================================================== -->
+  <script>
+    // CONFIGURAÇÃO RÁPIDA: Coloque aqui o e-mail que receberá as mensagens do formulário
+    const SEU_EMAIL_DESTINO = "[Insira seu e-mail]";
+
+    // 1. LISTA DE HARD SKILLS (Preencha name e icon com as habilidades do aluno)
+    const superiorSkillsData = [
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' }
+    ];
+
+    const lowerSkillsData = [
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' },
+      { name: '[Insira a habilidade]', icon: '[Insira a URL do ícone]' }
+    ];
+
+    function renderSkills(list, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = list.map(skill => `
+        <div class="skill-box">
+          <img src="${skill.icon}" alt="${skill.name}" onerror="this.style.display='none'" />
+          <span>${skill.name}</span>
+        </div>
+      `).join('');
+    }
+
+    renderSkills(superiorSkillsData, 'superiorSkills');
+    renderSkills(lowerSkillsData, 'lowerSkills');
+
+    // 2. HEADER FIXO & DESTAQUE DO LINK ATIVO NO SCROLL
+    const header = document.getElementById('header');
+    const sections = document.querySelectorAll('section[id], div.container-emphasis[id]');
+    const navLinks = document.querySelectorAll('.navbar a');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('sticky', window.scrollY > 50);
+
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 160;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 3. MENU RESPONSIVO MOBILE
+    const menuBtn = document.getElementById('menuBtn');
+    const navbar = document.getElementById('navbar');
+
+    menuBtn.addEventListener('click', () => {
+      navbar.classList.toggle('open');
+      menuBtn.textContent = navbar.classList.contains('open') ? '✕' : '☰';
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navbar.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // 4. TEMA CLARO / ESCURO
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+
+    if (localStorage.getItem('portfolio-template-theme') === 'light') {
+      document.body.classList.add('light-theme');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      localStorage.setItem('portfolio-template-theme', isLight ? 'light' : 'dark');
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+
+    // 5. EXPANDIR / RECOLHER PROJETOS EXTRAS
+    const toggleProjectsBtn = document.getElementById('toggleProjectsBtn');
+    const extraProjects = document.querySelectorAll('.extra-project');
+    let showingAll = false;
+
+    toggleProjectsBtn.addEventListener('click', () => {
+      showingAll = !showingAll;
+      extraProjects.forEach(card => card.classList.toggle('hidden-project', !showingAll));
+      toggleProjectsBtn.innerHTML = showingAll
+        ? 'Mostrar menos <span>↑</span>'
+        : 'Todos os projetos <span>→</span>';
+    });
+
+    // 6. FORMULÁRIO DE CONTATO (Sem depender de conta externa — abre o e-mail pronto)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      const subject = encodeURIComponent(`Contato pelo Portfólio - ${name}`);
+      const body = encodeURIComponent(`Nome: ${name}
+E-mail: ${email}
+
+Mensagem:
+${message}`);
+
+      formStatus.className = 'form-status success';
+      formStatus.textContent = 'Abrindo seu aplicativo de e-mail com a mensagem pronta...';
+
+      window.location.href = `mailto:${SEU_EMAIL_DESTINO}?subject=${subject}&body=${body}`;
+      contactForm.reset();
+    });
+
+    // 7. ANIMAÇÕES DE ENTRADA (SCROLLREVEAL)
+    if (window.ScrollReveal) {
+      const sr = ScrollReveal({
+        distance: '35px',
+        duration: 900,
+        delay: 120,
+        reset: false
+      });
+
+      sr.reveal('.home-text', { origin: 'left' });
+      sr.reveal('.home-img', { origin: 'right' });
+      sr.reveal('.stats-section, .container-about-me, .container-skills, .container-awards, .timeline, .container-portfolio, .container-contact', { origin: 'bottom' });
+    }
+  </script>
+</body>
+</html>
